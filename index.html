@@ -1,0 +1,722 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Ivan’s Puff & Stuff</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons/font/bootstrap-icons.css" rel="stylesheet">
+
+
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"/>
+
+  
+  <link href="https://fonts.googleapis.com/css2?family=Dancing+Script&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+
+  
+  <link rel="icon" type="image/png" href="img/Ivan’s Puff & Stuff.png">
+
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- TOP BAR -->
+<div class="top-bar text-white py-1 bg-dark">
+  <div class="container d-flex justify-content-between align-items-center">
+
+    <!-- soc med -->
+    <div class="social-icons d-flex align-items-center gap-3">
+      <small class="me-2">Follow us:</small>
+      <a href="https://www.facebook.com" target="_blank" class="text-white">
+        <i class="bi bi-facebook fs-5"></i>
+      </a>
+      <a href="https://www.instagram.com" target="_blank" class="text-white">
+        <i class="bi bi-instagram fs-5"></i>
+      </a>
+      <a href="https://www.tiktok.com" target="_blank" class="text-white">
+        <i class="bi bi-tiktok fs-5"></i>
+      </a>
+    </div>
+
+    <!-- auth btn -->
+    <div class="auth-buttons">
+      <button class="btn btn-outline-light btn-sm me-2" data-bs-toggle="modal" data-bs-target="#signupModal">Sign Up</button>
+      <button class="btn btn-light btn-sm" data-bs-toggle="modal" data-bs-target="#loginModal">Login</button>
+    </div>
+  </div>
+</div>
+
+
+<!-- NAVBAR -->
+<nav class="navbar navbar-expand-lg bg-white shadow-sm sticky-top">
+  <div class="container">
+    <a class="navbar-brand d-flex align-items-center" href="#">
+      <img src="img/Ivan’s Puff & Stuff.png" alt="Ivan’s Puff & Stuff Logo" width="120" class="d-inline-block align-text-top me-2">
+      <span class="fs-4 fw-bold">Ivan’s Puff & Stuff</span>
+    </a>
+    <!-- Search Form -->
+    <form class="d-flex ms-auto" id="searchForm">
+      <input class="form-control me-2" type="search" placeholder="Search Pastries" id="searchInput">
+      <button class="btn btn-outline-primary" type="submit"><i class="bi bi-search"></i></button>
+    </form>
+
+    <!-- Cart Button -->
+    <button type="button" class="btn btn-bakery ms-3" data-bs-toggle="modal" data-bs-target="#cartModal">
+      <i class="bi bi-cart3"></i> Cart (<span id="cartCount">0</span>)
+    </button>
+  </div>
+</nav>
+
+<!-- MAIN CAROUSEL -->
+<div id="mainCarousel" class="carousel slide carousel-fade mb-4" data-bs-ride="carousel" data-bs-interval="4000" data-bs-pause="false">
+  <!-- Indicators -->
+  <div class="carousel-indicators">
+    <button type="button" data-bs-target="#mainCarousel" data-bs-slide-to="0" class="active" aria-current="true"></button>
+    <button type="button" data-bs-target="#mainCarousel" data-bs-slide-to="1"></button>
+    <button type="button" data-bs-target="#mainCarousel" data-bs-slide-to="2"></button>
+    <button type="button" data-bs-target="#mainCarousel" data-bs-slide-to="3"></button>
+  </div>
+
+  <!-- Carousel Items -->
+  <div class="carousel-inner">
+    <!-- Slide 1 -->
+    <div class="carousel-item active">
+      <img src="img/caro4.jpg" class="d-block w-100" alt="Freshly Baked Pastries">
+      <div class="carousel-caption d-none d-md-block">
+        <h1 class="display-4 fw-bold">Freshly Baked Pastries</h1>
+        <p class="lead">Delicious treats, baked daily with love!</p>
+        <a href="#productGrid" class="btn btn-bakery btn-lg mt-3">Shop Now</a>
+      </div>
+    </div>
+
+    <!-- Slide 2 -->
+    <div class="carousel-item">
+      <img src="img/caro3.jpg" class="d-block w-100" alt="Taste the Warmth">
+      <div class="carousel-caption d-none d-md-block">
+        <h1 class="display-4 fw-bold">Taste the Warmth</h1>
+        <p class="lead">Every puff & bite made with care!</p>
+        <a href="#productGrid" class="btn btn-bakery btn-lg mt-3">Shop Now</a>
+      </div>
+    </div>
+
+    <!-- Slide 3 -->
+    <div class="carousel-item">
+      <img src="img/caro2.jpg" class="d-block w-100" alt="Sweet Moments">
+      <div class="carousel-caption d-none d-md-block">
+        <h1 class="display-4 fw-bold">Sweet Moments</h1>
+        <p class="lead">Make every day special with our pastries.</p>
+        <a href="#productGrid" class="btn btn-bakery btn-lg mt-3">Shop Now</a>
+      </div>
+    </div>
+
+    <!-- Slide 4 -->
+    <div class="carousel-item">
+      <img src="img/caro1.jpg" class="d-block w-100" alt="Warm & Fresh">
+      <div class="carousel-caption d-none d-md-block">
+        <h1 class="display-4 fw-bold">Warm & Fresh</h1>
+        <p class="lead">Straight from our oven to your table.</p>
+        <a href="#productGrid" class="btn btn-bakery btn-lg mt-3">Shop Now</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Controls -->
+  <button class="carousel-control-prev" type="button" data-bs-target="#mainCarousel" data-bs-slide="prev">
+    <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+    <span class="visually-hidden">Previous</span>
+  </button>
+  <button class="carousel-control-next" type="button" data-bs-target="#mainCarousel" data-bs-slide="next">
+    <span class="carousel-control-next-icon" aria-hidden="true"></span>
+    <span class="visually-hidden">Next</span>
+  </button>
+</div>
+
+
+
+
+<!-- CATEGORIES -->
+<div class="container mb-4 text-center">
+  <button class="btn btn-outline-bakery btn-sm category-btn" data-category="All">All</button>
+  <button class="btn btn-outline-bakery btn-sm category-btn" data-category="Croissant">Croissants</button>
+  <button class="btn btn-outline-bakery btn-sm category-btn" data-category="Muffin">Muffins</button>
+  <button class="btn btn-outline-bakery btn-sm category-btn" data-category="Cupcake">Cupcakes</button>
+  <button class="btn btn-outline-bakery btn-sm category-btn" data-category="Danish">Danish</button>
+</div>
+<!-- SEARCH RESULTS MODAL -->
+<div class="modal fade" id="searchModal" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog modal-xl modal-dialog-centered">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title">Search Results</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body">
+        <div class="row g-4" id="searchResults">
+          <!-- Matching products will appear here -->
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- SIGN UP MODAL -->
+<div class="modal fade" id="signupModal" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title">Sign Up</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body">
+        <form id="signupForm">
+          <div class="mb-3">
+            <label for="signupName" class="form-label">Full Name</label>
+            <input type="text" class="form-control" id="signupName" required>
+          </div>
+          <div class="mb-3">
+            <label for="signupEmail" class="form-label">Email address</label>
+            <input type="email" class="form-control" id="signupEmail" required>
+          </div>
+          <div class="mb-3">
+            <label for="signupPassword" class="form-label">Password</label>
+            <input type="password" class="form-control" id="signupPassword" required>
+          </div>
+          <button type="submit" class="btn btn-bakery w-100">Sign Up</button>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+<!-- LOGIN MODAL -->
+<div class="modal fade" id="loginModal" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title">Login</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body">
+        <form id="loginForm">
+          <div class="mb-3">
+            <label for="loginEmail" class="form-label">Email address</label>
+            <input type="email" class="form-control" id="loginEmail" required>
+          </div>
+          <div class="mb-3">
+            <label for="loginPassword" class="form-label">Password</label>
+            <input type="password" class="form-control" id="loginPassword" required>
+          </div>
+          <button type="submit" class="btn btn-bakery w-100">Login</button>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- CART MODAL -->
+<div class="modal fade" id="cartModal" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title">Your Cart</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body" id="cartItems">
+        <p>Your cart is empty.</p>
+      </div>
+      <div class="modal-footer">
+        <h6 class="me-auto" id="cartTotal">Total: ₱0</h6>
+        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+        <button type="button" class="btn btn-buy" onclick="checkout()">Checkout</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<section class="container mb-5">
+  <div class="row g-4" id="productGrid">
+
+    <!--  Butter Croissant -->
+    <div class="col-md-4 product-card" data-category="Croissant">
+      <div class="card h-100 shadow-sm rounded-4">
+        <img src="img/buttercroisant.jpg" class="card-img-top rounded-top-4" alt="Butter Croissant">
+        <div class="card-body text-center d-flex flex-column align-items-center">
+          <h5 class="card-title bakery-font">Butter Croissant</h5>
+          <p class="price">₱120</p>
+          <div class="d-flex gap-2 mt-2">
+            <button class="btn btn-bakery btn-sm" onclick="addToCart('Butter Croissant')">Add to Cart</button>
+            <button class="btn btn-buy btn-sm" onclick="buyNow('Butter Croissant')">Buy Now</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!--  Almond Croissant -->
+    <div class="col-md-4 product-card" data-category="Croissant">
+      <div class="card h-100 shadow-sm rounded-4">
+        <img src="img/almondcroissant.jpg" class="card-img-top rounded-top-4" alt="Almond Croissant">
+        <div class="card-body text-center d-flex flex-column align-items-center">
+          <h5 class="card-title bakery-font">Almond Croissant</h5>
+          <p class="price">₱140</p>
+          <div class="d-flex gap-2 mt-2">
+            <button class="btn btn-bakery btn-sm" onclick="addToCart('Almond Croissant')">Add to Cart</button>
+            <button class="btn btn-buy btn-sm" onclick="buyNow('Almond Croissant')">Buy Now</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Chocolate Croissant -->
+    <div class="col-md-4 product-card" data-category="Croissant">
+      <div class="card h-100 shadow-sm rounded-4">
+        <img src="img/chocolatecrossiant.jpg" class="card-img-top rounded-top-4" alt="Chocolate Croissant">
+        <div class="card-body text-center d-flex flex-column align-items-center">
+          <h5 class="card-title bakery-font">Chocolate Croissant</h5>
+          <p class="price">₱145</p>
+          <div class="d-flex gap-2 mt-2">
+            <button class="btn btn-bakery btn-sm" onclick="addToCart('Chocolate Croissant')">Add to Cart</button>
+            <button class="btn btn-buy btn-sm" onclick="buyNow('Chocolate Croissant')">Buy Now</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Blueberry Muffin -->
+    <div class="col-md-4 product-card" data-category="Muffin">
+      <div class="card h-100 shadow-sm rounded-4">
+        <img src="img/blueberry.jpg" class="card-img-top rounded-top-4" alt="Blueberry Muffin">
+        <div class="card-body text-center d-flex flex-column align-items-center">
+          <h5 class="card-title bakery-font">Blueberry Muffin</h5>
+          <p class="price">₱100</p>
+          <div class="d-flex gap-2 mt-2">
+            <button class="btn btn-bakery btn-sm" onclick="addToCart('Blueberry Muffin')">Add to Cart</button>
+            <button class="btn btn-buy btn-sm" onclick="buyNow('Blueberry Muffin')">Buy Now</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Banana Muffin -->
+    <div class="col-md-4 product-card" data-category="Muffin">
+      <div class="card h-100 shadow-sm rounded-4">
+        <img src="img/banana.jpg" class="card-img-top rounded-top-4" alt="Banana Muffin">
+        <div class="card-body text-center d-flex flex-column align-items-center">
+          <h5 class="card-title bakery-font">Banana Muffin</h5>
+          <p class="price">₱100</p>
+          <div class="d-flex gap-2 mt-2">
+            <button class="btn btn-bakery btn-sm" onclick="addToCart('Banana Muffin')">Add to Cart</button>
+            <button class="btn btn-buy btn-sm" onclick="buyNow('Banana Muffin')">Buy Now</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Chocolate Muffin -->
+    <div class="col-md-4 product-card" data-category="Muffin">
+      <div class="card h-100 shadow-sm rounded-4">
+        <img src="img/chocolatemuffin.jpg" class="card-img-top rounded-top-4" alt="Chocolate Muffin">
+        <div class="card-body text-center d-flex flex-column align-items-center">
+          <h5 class="card-title bakery-font">Chocolate Muffin</h5>
+          <p class="price">₱105</p>
+          <div class="d-flex gap-2 mt-2">
+            <button class="btn btn-bakery btn-sm" onclick="addToCart('Chocolate Muffin')">Add to Cart</button>
+            <button class="btn btn-buy btn-sm" onclick="buyNow('Chocolate Muffin')">Buy Now</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!--  Chocolate Cupcake -->
+    <div class="col-md-4 product-card" data-category="Cupcake">
+      <div class="card h-100 shadow-sm rounded-4">
+        <img src="img/chococupcake.jpg" class="card-img-top rounded-top-4" alt="Chocolate Cupcake">
+        <div class="card-body text-center d-flex flex-column align-items-center">
+          <h5 class="card-title bakery-font">Chocolate Cupcake</h5>
+          <p class="price">₱90</p>
+          <div class="d-flex gap-2 mt-2">
+            <button class="btn btn-bakery btn-sm" onclick="addToCart('Chocolate Cupcake')">Add to Cart</button>
+            <button class="btn btn-buy btn-sm" onclick="buyNow('Chocolate Cupcake')">Buy Now</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!--Vanilla Cupcake -->
+    <div class="col-md-4 product-card" data-category="Cupcake">
+      <div class="card h-100 shadow-sm rounded-4">
+        <img src="img/vanillacupcake.jpg" class="card-img-top rounded-top-4" alt="Vanilla Cupcake">
+        <div class="card-body text-center d-flex flex-column align-items-center">
+          <h5 class="card-title bakery-font">Vanilla Cupcake</h5>
+          <p class="price">₱90</p>
+          <div class="d-flex gap-2 mt-2">
+            <button class="btn btn-bakery btn-sm" onclick="addToCart('Vanilla Cupcake')">Add to Cart</button>
+            <button class="btn btn-buy btn-sm" onclick="buyNow('Vanilla Cupcake')">Buy Now</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!--  Strawberry Cupcake -->
+    <div class="col-md-4 product-card" data-category="Cupcake">
+      <div class="card h-100 shadow-sm rounded-4">
+        <img src="img/strawberrycupcake.jpg" class="card-img-top rounded-top-4" alt="Strawberry Cupcake">
+        <div class="card-body text-center d-flex flex-column align-items-center">
+          <h5 class="card-title bakery-font">Strawberry Cupcake</h5>
+          <p class="price">₱95</p>
+          <div class="d-flex gap-2 mt-2">
+            <button class="btn btn-bakery btn-sm" onclick="addToCart('Strawberry Cupcake')">Add to Cart</button>
+            <button class="btn btn-buy btn-sm" onclick="buyNow('Strawberry Cupcake')">Buy Now</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!--  Apple Danish -->
+    <div class="col-md-4 product-card" data-category="Danish">
+      <div class="card h-100 shadow-sm rounded-4">
+        <img src="img/appledanish.jpg" class="card-img-top rounded-top-4" alt="Apple Danish">
+        <div class="card-body text-center d-flex flex-column align-items-center">
+          <h5 class="card-title bakery-font">Apple Danish</h5>
+          <p class="price">₱130</p>
+          <div class="d-flex gap-2 mt-2">
+            <button class="btn btn-bakery btn-sm" onclick="addToCart('Apple Danish')">Add to Cart</button>
+            <button class="btn btn-buy btn-sm" onclick="buyNow('Apple Danish')">Buy Now</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Cherry Danish -->
+    <div class="col-md-4 product-card" data-category="Danish">
+      <div class="card h-100 shadow-sm rounded-4">
+        <img src="img/cherrydanish.jpg" class="card-img-top rounded-top-4" alt="Cherry Danish">
+        <div class="card-body text-center d-flex flex-column align-items-center">
+          <h5 class="card-title bakery-font">Cherry Danish</h5>
+          <p class="price">₱135</p>
+          <div class="d-flex gap-2 mt-2">
+            <button class="btn btn-bakery btn-sm" onclick="addToCart('Cherry Danish')">Add to Cart</button>
+            <button class="btn btn-buy btn-sm" onclick="buyNow('Cherry Danish')">Buy Now</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Lemon Danish -->
+    <div class="col-md-4 product-card" data-category="Danish">
+      <div class="card h-100 shadow-sm rounded-4">
+        <img src="img/lemondanish.jpg" class="card-img-top rounded-top-4" alt="Lemon Danish">
+        <div class="card-body text-center d-flex flex-column align-items-center">
+          <h5 class="card-title bakery-font">Lemon Danish</h5>
+          <p class="price">₱125</p>
+          <div class="d-flex gap-2 mt-2">
+            <button class="btn btn-bakery btn-sm" onclick="addToCart('Lemon Danish')">Add to Cart</button>
+            <button class="btn btn-buy btn-sm" onclick="buyNow('Lemon Danish')">Buy Now</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  
+
+<!-- Maple Croissant -->
+<div class="col-md-4 product-card" data-category="Croissant">
+  <div class="card h-100 shadow-sm rounded-4">
+    <img src="img/maplecroissant.jpg" class="card-img-top rounded-top-4" alt="Maple Croissant">
+    <div class="card-body text-center d-flex flex-column align-items-center">
+      <h5 class="card-title bakery-font">Maple Croissant</h5>
+      <p class="price">₱150</p>
+      <div class="d-flex gap-2 mt-2">
+        <button class="btn btn-bakery btn-sm" onclick="addToCart('Maple Croissant')">Add to Cart</button>
+        <button class="btn btn-buy btn-sm" onclick="buyNow('Maple Croissant')">Buy Now</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!--  Caramel Muffin -->
+<div class="col-md-4 product-card" data-category="Muffin">
+  <div class="card h-100 shadow-sm rounded-4">
+    <img src="img/caramelmuffin.jpg" class="card-img-top rounded-top-4" alt="Caramel Muffin">
+    <div class="card-body text-center d-flex flex-column align-items-center">
+      <h5 class="card-title bakery-font">Caramel Muffin</h5>
+      <p class="price">₱110</p>
+      <div class="d-flex gap-2 mt-2">
+        <button class="btn btn-bakery btn-sm" onclick="addToCart('Caramel Muffin')">Add to Cart</button>
+        <button class="btn btn-buy btn-sm" onclick="buyNow('Caramel Muffin')">Buy Now</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!--  Matcha Cupcake -->
+<div class="col-md-4 product-card" data-category="Cupcake">
+  <div class="card h-100 shadow-sm rounded-4">
+    <img src="img/matchacupcake.jpg" class="card-img-top rounded-top-4" alt="Matcha Cupcake">
+    <div class="card-body text-center d-flex flex-column align-items-center">
+      <h5 class="card-title bakery-font">Matcha Cupcake</h5>
+      <p class="price">₱95</p>
+      <div class="d-flex gap-2 mt-2">
+        <button class="btn btn-bakery btn-sm" onclick="addToCart('Matcha Cupcake')">Add to Cart</button>
+        <button class="btn btn-buy btn-sm" onclick="buyNow('Matcha Cupcake')">Buy Now</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!--  Raspberry Danish -->
+<div class="col-md-4 product-card" data-category="Danish">
+  <div class="card h-100 shadow-sm rounded-4">
+    <img src="img/raspberrydanish.jpg" class="card-img-top rounded-top-4" alt="Raspberry Danish">
+    <div class="card-body text-center d-flex flex-column align-items-center">
+      <h5 class="card-title bakery-font">Raspberry Danish</h5>
+      <p class="price">₱140</p>
+      <div class="d-flex gap-2 mt-2">
+        <button class="btn btn-bakery btn-sm" onclick="addToCart('Raspberry Danish')">Add to Cart</button>
+        <button class="btn btn-buy btn-sm" onclick="buyNow('Raspberry Danish')">Buy Now</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Cinnamon Roll -->
+<div class="col-md-4 product-card" data-category="Croissant">
+  <div class="card h-100 shadow-sm rounded-4">
+    <img src="img/cinamonroll.jpg" class="card-img-top rounded-top-4" alt="Cinnamon Roll">
+    <div class="card-body text-center d-flex flex-column align-items-center">
+      <h5 class="card-title bakery-font">Cinnamon Roll</h5>
+      <p class="price">₱125</p>
+      <div class="d-flex gap-2 mt-2">
+        <button class="btn btn-bakery btn-sm" onclick="addToCart('Cinnamon Roll')">Add to Cart</button>
+        <button class="btn btn-buy btn-sm" onclick="buyNow('Cinnamon Roll')">Buy Now</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Mocha Muffin -->
+<div class="col-md-4 product-card" data-category="Muffin">
+  <div class="card h-100 shadow-sm rounded-4">
+    <img src="img/mochamuffin.jpg" class="card-img-top rounded-top-4" alt="Mocha Muffin">
+    <div class="card-body text-center d-flex flex-column align-items-center">
+      <h5 class="card-title bakery-font">Mocha Muffin</h5>
+      <p class="price">₱115</p>
+      <div class="d-flex gap-2 mt-2">
+        <button class="btn btn-bakery btn-sm" onclick="addToCart('Mocha Muffin')">Add to Cart</button>
+        <button class="btn btn-buy btn-sm" onclick="buyNow('Mocha Muffin')">Buy Now</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!--  Lemon Cupcake -->
+<div class="col-md-4 product-card" data-category="Cupcake">
+  <div class="card h-100 shadow-sm rounded-4">
+    <img src="img/lemoncupcake.jpg" class="card-img-top rounded-top-4" alt="Lemon Cupcake">
+    <div class="card-body text-center d-flex flex-column align-items-center">
+      <h5 class="card-title bakery-font">Lemon Cupcake</h5>
+      <p class="price">₱95</p>
+      <div class="d-flex gap-2 mt-2">
+        <button class="btn btn-bakery btn-sm" onclick="addToCart('Lemon Cupcake')">Add to Cart</button>
+        <button class="btn btn-buy btn-sm" onclick="buyNow('Lemon Cupcake')">Buy Now</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!--  Pecan Danish -->
+<div class="col-md-4 product-card" data-category="Danish">
+  <div class="card h-100 shadow-sm rounded-4">
+    <img src="img/peacandanish.jpg" class="card-img-top rounded-top-4" alt="Pecan Danish">
+    <div class="card-body text-center d-flex flex-column align-items-center">
+      <h5 class="card-title bakery-font">Pecan Danish</h5>
+      <p class="price">₱145</p>
+      <div class="d-flex gap-2 mt-2">
+        <button class="btn btn-bakery btn-sm" onclick="addToCart('Pecan Danish')">Add to Cart</button>
+        <button class="btn btn-buy btn-sm" onclick="buyNow('Pecan Danish')">Buy Now</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!--  Strawberry Tart -->
+<div class="col-md-4 product-card" data-category="Cupcake">
+  <div class="card h-100 shadow-sm rounded-4">
+    <img src="img/strawberrytart.jpg" class="card-img-top rounded-top-4" alt="Strawberry Tart">
+    <div class="card-body text-center d-flex flex-column align-items-center">
+      <h5 class="card-title bakery-font">Strawberry Tart</h5>
+      <p class="price">₱150</p>
+      <div class="d-flex gap-2 mt-2">
+        <button class="btn btn-bakery btn-sm" onclick="addToCart('Strawberry Tart')">Add to Cart</button>
+        <button class="btn btn-buy btn-sm" onclick="buyNow('Strawberry Tart')">Buy Now</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+  </div>
+</section>
+
+<section class="container mb-5">
+  <div class="d-flex gap-4" style="align-items: flex-start; flex-wrap: nowrap;">
+
+    <!-- FAQS -->
+    <div style="flex: 1; min-width: 400px;">
+      <h4 class="mb-3">Frequently Asked Questions</h4>
+      <div class="accordion" id="faqAccordion">
+
+        <!-- FAQ 1 -->
+        <div class="accordion-item">
+          <h2 class="accordion-header">
+            <button class="accordion-button" data-bs-toggle="collapse" data-bs-target="#faq1">
+              🕒 What are your operating hours?
+            </button>
+          </h2>
+          <div id="faq1" class="accordion-collapse collapse show" data-bs-parent="#faqAccordion">
+            <div class="accordion-body">
+              We accept orders daily from <strong>8:00 AM – 8:00 PM</strong>.
+            </div>
+          </div>
+        </div>
+
+        <!-- FAQ 2 -->
+        <div class="accordion-item">
+          <h2 class="accordion-header">
+            <button class="accordion-button collapsed" data-bs-toggle="collapse" data-bs-target="#faq2">
+              🚚 Do you offer delivery?
+            </button>
+          </h2>
+          <div id="faq2" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+            <div class="accordion-body">
+              Yes! We offer same-day and scheduled delivery within Iloilo City.
+            </div>
+          </div>
+        </div>
+
+        <!-- FAQ 3 -->
+        <div class="accordion-item">
+          <h2 class="accordion-header">
+            <button class="accordion-button collapsed" data-bs-toggle="collapse" data-bs-target="#faq3">
+              💰 How much is the delivery fee?
+            </button>
+          </h2>
+          <div id="faq3" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+            <div class="accordion-body">
+              Delivery fee starts at <strong>₱50</strong> depending on distance.
+            </div>
+          </div>
+        </div>
+
+        <!-- FAQ 4 -->
+        <div class="accordion-item">
+          <h2 class="accordion-header">
+            <button class="accordion-button collapsed" data-bs-toggle="collapse" data-bs-target="#faq4">
+              🧁 Can I pre-order for events?
+            </button>
+          </h2>
+          <div id="faq4" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+            <div class="accordion-body">
+              Yes! We accept bulk and custom orders for special occasions.
+            </div>
+          </div>
+        </div>
+
+        <!-- FAQ 5 -->
+        <div class="accordion-item">
+          <h2 class="accordion-header">
+            <button class="accordion-button collapsed" data-bs-toggle="collapse" data-bs-target="#faq5">
+              ⏳ How long does delivery take?
+            </button>
+          </h2>
+          <div id="faq5" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+            <div class="accordion-body">
+              Delivery usually takes <strong>30–60 minutes</strong>.
+            </div>
+          </div>
+        </div>
+
+        <!-- FAQ 6 -->
+        <div class="accordion-item">
+          <h2 class="accordion-header">
+            <button class="accordion-button collapsed" data-bs-toggle="collapse" data-bs-target="#faq6">
+              📦 Is there a minimum order amount?
+            </button>
+          </h2>
+          <div id="faq6" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+            <div class="accordion-body">
+              The minimum order amount is <strong>₱200</strong>.
+            </div>
+          </div>
+        </div>
+
+        <!-- FAQ 7 -->
+        <div class="accordion-item">
+          <h2 class="accordion-header">
+            <button class="accordion-button collapsed" data-bs-toggle="collapse" data-bs-target="#faq7">
+              🥐 Are your products freshly baked?
+            </button>
+          </h2>
+          <div id="faq7" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+            <div class="accordion-body">
+              Yes! All pastries are baked fresh daily.
+            </div>
+          </div>
+        </div>
+
+        <!-- FAQ 8 -->
+        <div class="accordion-item">
+          <h2 class="accordion-header">
+            <button class="accordion-button collapsed" data-bs-toggle="collapse" data-bs-target="#faq8">
+              ❄️ How should I store pastries?
+            </button>
+          </h2>
+          <div id="faq8" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+            <div class="accordion-body">
+              Best consumed within 24 hours. Refrigerate if needed.
+            </div>
+          </div>
+        </div>
+
+        <!-- FAQ 9 -->
+        <div class="accordion-item">
+          <h2 class="accordion-header">
+            <button class="accordion-button collapsed" data-bs-toggle="collapse" data-bs-target="#faq9">
+              🔄 Can I cancel or modify my order?
+            </button>
+          </h2>
+          <div id="faq9" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+            <div class="accordion-body">
+              Orders can be changed within <strong>15 minutes</strong>.
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+
+  </div>
+</section>
+
+       <!-- MAP SECTION -->
+<section class="container mb-5">
+  <h4 class="mb-3 text-center">Our Location</h4>
+  <div class="map-wrapper">
+    <div id="map"></div>
+  </div>
+</section>
+ 
+    
+<!-- FOOTER -->
+<footer class="footer text-center py-3">
+  <small>© 2026 Ivan’s Puff & Stuff</small>
+</footer>
+
+<!-- Scripts -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
